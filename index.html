@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>EskiJedres</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <h1>EskiJedres</h1>
+                
+                <div class="game-modes">
+                    <h3>Selecciona el modo de juego:</h3>
+                    <div class="mode-buttons">
+                        <button id="pvp-mode" class="mode-btn">
+                            <span class="mode-icon">👥</span>
+                            <span class="mode-title">Jugador vs Jugador</span>
+                            <span class="mode-desc">Juega contra otro jugador</span>
+                        </button>
+                        <button id="pve-mode" class="mode-btn">
+                            <span class="mode-icon">🤖</span>
+                            <span class="mode-title">Jugador vs Kira</span>
+                            <span class="mode-desc">Desafía a Kira</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="buttons-row">
+                    <button id="rules-btn" class="secondary-btn">Reglas del Juego</button>
+                    <button id="toggle-sound" class="secondary-btn sound-btn">🔊 Sonido ON</button>
+                </div>
+                <button id="github-btn" class="github-btn-fixed">DEV</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="game-layout">
+                <div class="captured-pieces-left">
+                    <h3>Fichas Capturadas por Blancas</h3>
+                    <div class="captured-pieces-container" id="captured-by-whites"></div>
+                </div>
+                
+                <div class="game-center">
+                    <div class="game-header">
+                        <div class="player-info">
+                            <div class="player-name" id="player-name-display"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botón de menú abajo a la izquierda -->
+                    <button id="back-to-menu" class="menu-btn menu-btn-fixed">Menu</button>
+                    
+                    <div class="turn-display-top" id="turn-display-top"></div>
+                    
+                    <div class="chess-board" id="chess-board"></div>
+                    
+                    <div class="turn-display-bottom" id="turn-display-bottom"></div>
+                    
+                    <div class="game-info">
+                        <div class="game-status" id="game-status"></div>
+                        <div class="move-counter">Movimiento: <span id="move-number">1</span></div>
+                    </div>
+                    
+                    <!-- Botón para abrir panel de controles -->
+                    <button id="controls-toggle" class="panel-toggle-btn">⚙️</button>
+                    
+                    <!-- Botón para abrir panel de tamaño -->
+                    <button id="size-toggle" class="panel-toggle-btn size-toggle">📏</button>
+                    
+                    <!-- Botón para abrir panel de fichas capturadas (móvil) -->
+                    <button id="captured-toggle" class="panel-toggle-btn captured-toggle">♟️</button>
+                    
+                    <!-- Botón para abrir panel de historial (móvil) -->
+                    <button id="history-toggle" class="panel-toggle-btn history-toggle">📜</button>
+                    
+                    <!-- Panel deslizable de controles -->
+                    <div id="controls-panel" class="sliding-panel">
+                        <div class="panel-header">
+                            <h3>Controles</h3>
+                            <button id="close-controls" class="close-panel-btn">&times;</button>
+                        </div>
+                        <div class="panel-content">
+                            <div class="controls-row primary-controls">
+                                <button id="new-game" class="control-btn primary-btn">🔄 Nueva Partida</button>
+                                <button id="undo-move" class="control-btn primary-btn">↶ Deshacer</button>
+                            </div>
+                            <div class="controls-row secondary-controls">
+                                <button id="offer-draw" class="control-btn secondary-btn">🤝 Tablas</button>
+                                <button id="resign" class="control-btn danger-btn">🏳️ Rendirse</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel deslizable de tamaño -->
+                    <div id="size-panel" class="sliding-panel">
+                        <div class="panel-header">
+                            <h3>Tamaño del Tablero</h3>
+                            <button id="close-size" class="close-panel-btn">&times;</button>
+                        </div>
+                        <div class="panel-content">
+                            <div class="size-options">
+                                <div class="size-option" data-size="normal">
+                                    <span class="size-icon">📱</span>
+                                    <span class="size-name">Normal</span>
+                                </div>
+                                <div class="size-option" data-size="medium">
+                                    <span class="size-icon">📱</span>
+                                    <span class="size-name">Mediano</span>
+                                </div>
+                                <div class="size-option selected" data-size="large">
+                                    <span class="size-icon">💻</span>
+                                    <span class="size-name">Grande</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel deslizable de fichas capturadas (móvil) -->
+                    <div id="captured-panel" class="sliding-panel">
+                        <div class="panel-header">
+                            <h3>Fichas Capturadas</h3>
+                            <button id="close-captured" class="close-panel-btn">&times;</button>
+                        </div>
+                        <div class="panel-content">
+                            <div class="captured-mobile-section">
+                                <h4>Por Blancas</h4>
+                                <div class="captured-pieces-container" id="captured-by-whites-mobile"></div>
+                            </div>
+                            <div class="captured-mobile-section">
+                                <h4>Por Negras</h4>
+                                <div class="captured-pieces-container" id="captured-by-blacks-mobile"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel deslizable de historial (móvil) -->
+                    <div id="history-panel" class="sliding-panel">
+                        <div class="panel-header">
+                            <h3>Historial de Movimientos</h3>
+                            <button id="close-history" class="close-panel-btn">&times;</button>
+                        </div>
+                        <div class="panel-content">
+                            <div class="move-history" id="move-history-mobile"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="captured-pieces-right">
+                    <h3>Fichas Capturadas por Negras</h3>
+                    <div class="captured-pieces-container" id="captured-by-blacks"></div>
+                    
+                    <div class="move-history-panel">
+                        <h3>Historial de Movimientos</h3>
+                        <div class="move-history" id="move-history"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pvp-names-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Nombres de los Jugadores</h2>
+            <div class="names-form">
+                <div class="name-input-group">
+                    <label for="white-player-name">Jugador con Blancas:</label>
+                    <input type="text" id="white-player-name" placeholder="Nombre del jugador con blancas" maxlength="20">
+                </div>
+                <div class="name-input-group">
+                    <label for="black-player-name">Jugador con Negras:</label>
+                    <input type="text" id="black-player-name" placeholder="Nombre del jugador con negras" maxlength="20">
+                </div>
+                <button id="start-pvp-game" class="start-game-btn">Comenzar Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pve-names-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Configuración del Juego</h2>
+            <div class="names-form">
+                <div class="name-input-group">
+                    <label for="human-player-name">Tu Nombre:</label>
+                    <input type="text" id="human-player-name" placeholder="Tu nombre" maxlength="20">
+                </div>
+                <div class="color-selection">
+                    <label>Elige tu color:</label>
+                    <div class="color-options">
+                        <div class="color-option" data-color="blancas">
+                            <img src="img/fichas/blancas_rey.png" alt="Rey Blanco" class="king-preview">
+                            <span>Blancas</span>
+                        </div>
+                        <div class="color-option" data-color="negras">
+                            <img src="img/fichas/negras_rey.png" alt="Rey Negro" class="king-preview">
+                            <span>Negras</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="difficulty-selection">
+                    <label>Dificultad de Kira:</label>
+                    <div class="difficulty-options">
+                        <div class="difficulty-option" data-difficulty="facil">
+                            <span class="difficulty-icon">😊</span>
+                            <span class="difficulty-name">Fácil</span>
+                            <span class="difficulty-desc">Ideal para principiantes</span>
+                        </div>
+                        <div class="difficulty-option selected" data-difficulty="normal">
+                            <span class="difficulty-icon">😐</span>
+                            <span class="difficulty-name">Normal</span>
+                            <span class="difficulty-desc">Desafío equilibrado</span>
+                        </div>
+                        <div class="difficulty-option" data-difficulty="dificil">
+                            <span class="difficulty-icon">😤</span>
+                            <span class="difficulty-name">Difícil</span>
+                            <span class="difficulty-desc">Para jugadores experimentados</span>
+                        </div>
+                        <div class="difficulty-option" data-difficulty="experto">
+                            <span class="difficulty-icon">🤖</span>
+                            <span class="difficulty-name">Experto</span>
+                            <span class="difficulty-desc">Máximo desafío</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="start-pve-game" class="start-game-btn">Comenzar Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rules-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Reglas del Ajedrez</h2>
+            <div class="rules-content">
+                <h3>Movimientos de las Piezas:</h3>
+                <ul>
+                    <li><strong>Peón:</strong> Se mueve hacia adelante una casilla, captura en diagonal</li>
+                    <li><strong>Torre:</strong> Se mueve horizontal y verticalmente cualquier número de casillas</li>
+                    <li><strong>Caballo:</strong> Se mueve en forma de L: 2 casillas en una dirección y 1 perpendicular</li>
+                    <li><strong>Alfil:</strong> Se mueve diagonalmente cualquier número de casillas</li>
+                    <li><strong>Reina:</strong> Combina los movimientos de torre y alfil</li>
+                    <li><strong>Rey:</strong> Se mueve una casilla en cualquier dirección</li>
+                </ul>
+                <h3>Reglas Básicas:</h3>
+                <ul>
+                    <li>El objetivo es dar jaque mate al rey del oponente</li>
+                    <li>Las blancas siempre mueven primero</li>
+                    <li>No puedes mover una pieza que deje tu rey en jaque</li>
+                    <li>El enroque es un movimiento especial del rey y la torre</li>
+                    <li>La captura al paso es posible en ciertas condiciones</li>
+                    <li>Los peones se promocionan automáticamente al llegar a la última fila</li>
+                    <li>Las tablas pueden ocurrir por ahogado, repetición, material insuficiente o acuerdo mutuo</li>
+                    <li>Puedes ofrecer tablas o rendirte en cualquier momento</li>
+                </ul>
+                <h3>Modos de Juego:</h3>
+                <ul>
+                    <li><strong>Jugador vs Jugador:</strong> Juega contra otro jugador en el mismo dispositivo</li>
+                    <li><strong>Jugador vs Kira:</strong> Desafía a Kira con algoritmo minimax</li>
+                </ul>
+                <h3>Notación Algebraica:</h3>
+                <ul>
+                    <li><strong>Piezas:</strong> K=Rey, Q=Reina, R=Torre, B=Alfil, N=Caballo, (Peón=sin letra)</li>
+                    <li><strong>Enroque:</strong> O-O (corto), O-O-O (largo)</li>
+                    <li><strong>Captura:</strong> x (ej: Nxe4)</li>
+                    <li><strong>Jaque:</strong> + (ej: Qe4+)</li>
+                    <li><strong>Jaque Mate:</strong> # (ej: Qe4#)</li>
+                    <li><strong>Promoción:</strong> = (ej: e8=Q)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="github-modal" class="modal">
+                    <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Por aca mi GitHub:</h2>
+                <a href="https://github.com/guzman-dex" target="_blank" class="github-link">
+                    <button class="github-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Ver mi GitHub
+                    </button>
+                </a>
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
